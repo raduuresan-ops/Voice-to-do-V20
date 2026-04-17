@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice TODO PRO</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 🔥 BUTON HELP (fix) -->
+  <div style="text-align:right;">
+    <button onclick="toggleHelp()">❓</button>
+  </div>
+
+  <h1>🎤 Voice TODO PRO <span id="stats" style="float:right;font-size:12px;"></span></h1>
+
+  <!-- VOICE INPUT -->
+  <div class="card">
+    <button id="btnRecord">🎤 Start / Stop</button>
+    <p id="status">Idle</p>
+
+    <textarea id="textBox"></textarea>
+
+    <button id="btnSave">💾 Save Task</button>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="card">
+
+    <input id="searchBox" placeholder="🔎 Search TODO..." />
+
+    <button onclick="toggleHistoryView()">📜 History</button>
+    <button onclick="showBackup()">💾 Backup</button>
+
+    <button onclick="exportPDF()">📄 PDF</button>
+    <button onclick="exportCSV()">📊 Excel</button>
+
+  </div>
+
+  <!-- TASKS -->
+  <div class="card" id="todoContainer">
+
+    <h2>📝 Sarcini de făcut</h2>
+
+    <div id="todoList"></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="card" id="historyContainer" style="display:none;">
+
+    <h2>📜 History</h2>
+    <button onclick="toggleHistoryView()">⬅️ Back</button>
+
+    <div id="historyList"></div>
+  </div>
+
+  <!-- 🔥 HELP CONTAINER (fix major) -->
+  <div class="card" id="helpContainer" style="display:none;">
+
+    <h2>❓ Help</h2>
+    <button onclick="toggleHelp()">⬅️ Back</button>
+
+    <div>
+      <p><b>🎤 Voice:</b></p>
+      <ul>
+        <li>Spune <b>save</b> sau <b>terminat</b> → salvează automat</li>
+        <li><b>urgent</b> → prioritate 🔴</li>
+        <li><b>important</b> → prioritate 🟡</li>
+        <li><b>azi</b> / <b>maine</b> → setează data</li>
+      </ul>
+
+      <p><b>📝 Task-uri:</b></p>
+      <ul>
+        <li>✔ → marchează Done</li>
+        <li>✏️ → Edit</li>
+        <li>WhAp → trimite pe WhatsApp</li>
+        <li>Șterge → delete task</li>
+      </ul>
+
+      <p><b>📜 History:</b></p>
+      <ul>
+        <li>Apar doar task-urile finalizate (Done)</li>
+        <li>Pot fi editate sau șterse</li>
+      </ul>
+
+      <p><b>📤 Export:</b></p>
+      <ul>
+        <li>PDF / Excel exportă lista curentă</li>
+      </ul>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
